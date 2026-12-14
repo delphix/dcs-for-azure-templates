@@ -174,12 +174,13 @@ Masking behavior can be controlled in several ways:
   * `P_FAIL_ON_NONCONFORMANT_DATA` - Default: `true` - This controls the behavior of non-conformant data errors that may
     be encountered when masking is performed. By default, since non-conformant data errors mean no masking can be
     applied, this is true so that no unmasked data is in the sink. If you'd prefer that non-conformant data errors don't
-    fail the pipeline, the non-conformant data (unmasked) can land in the sink instead by setting this to `true`; in
+    fail the pipeline, the non-conformant data (unmasked) can land in the sink instead by setting this to `false`; in
     such cases the data that doesn't generate non-conformant data errors will be masked before being written to the
     sink.
   * `P_REAPPLY_MAPPING` - Default: `true` - This controls whether to attempt to re-apply the source to sink mappings
-    that had previously been successfully completed. By default, don't copy or mask data that we have already copied or
-    masked.
+    that had previously been successfully completed. By default (`true`), all mappings are reset and every table is
+    copied or masked again, even if it was completed in a previous run. Set this to `false` to skip tables that have
+    already been successfully copied or masked.
   * `P_TRUNCATE_SINK_BEFORE_WRITE` - Default: `true` - This controls whether the sink should be cleared of data before
     running the pipeline. By default, truncate the sink so that we don't have collisions, duplicate data, or other such
     errors that could cause the masking pipeline to fail because of preexisting data in the sink.
